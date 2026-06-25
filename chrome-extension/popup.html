@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="popup.css" />
+    <title>Timesheet</title>
+  </head>
+  <body>
+    <header class="head">
+      <div class="logo">⏱</div>
+      <div>
+        <h1>Timesheet</h1>
+        <p class="muted">Saved locally in this browser</p>
+      </div>
+    </header>
+
+    <div class="tabs">
+      <button class="tab active" data-tab="entry">This week</button>
+      <button class="tab" data-tab="saved">Saved <span id="savedCount" class="badge">0</span></button>
+    </div>
+
+    <!-- Entry view -->
+    <section id="entry" class="view">
+      <div class="fields">
+        <label class="field">
+          <span>Name / project</span>
+          <input id="name" type="text" placeholder="e.g. Acme retainer" />
+        </label>
+        <label class="field">
+          <span>Week starting</span>
+          <input id="weekStart" type="date" />
+        </label>
+      </div>
+
+      <div class="table">
+        <div class="row head-row">
+          <span>Day</span>
+          <span>Start</span>
+          <span>Finish</span>
+          <span>Brk</span>
+          <span class="right">Hrs</span>
+        </div>
+        <div id="rows"></div>
+      </div>
+
+      <div class="footer">
+        <div class="total">
+          <span class="muted">Total</span>
+          <strong id="total">0h</strong>
+        </div>
+        <div class="actions">
+          <button id="clear" class="btn ghost">Clear</button>
+          <button id="save" class="btn primary">Save week</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Saved view -->
+    <section id="saved" class="view hidden">
+      <div id="savedList" class="saved-list"></div>
+    </section>
+
+    <div id="toast" class="toast hidden">Week saved</div>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

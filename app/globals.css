@@ -1,0 +1,75 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Light theme kept sane, but the app ships dark-first (see .dark on <html>). */
+    --background: 220 20% 98%;
+    --foreground: 222 30% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 30% 11%;
+    --primary: 158 64% 42%;
+    --primary-foreground: 158 80% 8%;
+    --secondary: 220 14% 94%;
+    --secondary-foreground: 222 30% 18%;
+    --muted: 220 14% 94%;
+    --muted-foreground: 220 10% 42%;
+    --accent: 220 14% 94%;
+    --accent-foreground: 222 30% 18%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 220 13% 88%;
+    --input: 220 13% 88%;
+    --ring: 158 64% 42%;
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    /* Ink ledger: deep slate surfaces, hairline borders, emerald action. */
+    --background: 222 24% 7%;
+    --foreground: 210 30% 94%;
+    --card: 222 20% 10%;
+    --card-foreground: 210 30% 94%;
+    --primary: 158 70% 45%;
+    --primary-foreground: 160 84% 6%;
+    --secondary: 220 16% 16%;
+    --secondary-foreground: 210 30% 90%;
+    --muted: 220 16% 15%;
+    --muted-foreground: 215 16% 60%;
+    --accent: 220 16% 18%;
+    --accent-foreground: 210 30% 92%;
+    --destructive: 0 62% 45%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 220 14% 20%;
+    --input: 220 14% 22%;
+    --ring: 158 70% 45%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+  /* Tabular numerals everywhere a figure could shift width. */
+  .tnum {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum";
+  }
+}
+
+/* Make native time/date pickers legible on the dark surface. */
+.dark input[type="time"]::-webkit-calendar-picker-indicator,
+.dark input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(0.85);
+  opacity: 0.6;
+  cursor: pointer;
+}
+.dark input[type="time"]::-webkit-calendar-picker-indicator:hover,
+.dark input[type="date"]::-webkit-calendar-picker-indicator:hover {
+  opacity: 1;
+}
